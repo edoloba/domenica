@@ -51,6 +51,32 @@
   opacity: 1;
 }
 
+/* Full-width blurred header strip behind DOMENICA on project/edition pages,
+   shown only once the page has scrolled (App.jsx toggles is-visible) — the
+   label is position:fixed, so without it the word sat directly on top of
+   whatever text/images scrolled underneath and neither was readable. Not
+   used on Home, which never scrolls. Height covers the label's top offset
+   plus its line, with a little clearance below. Same z-index as
+   .dom-backdrop: under the hover-zone, over the page content. */
+.dom-header-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  z-index: 19;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.dom-header-bg.is-visible {
+  opacity: 1;
+}
+
 /* One wrapping zone for the label + bio-text + social-nav. Idle, it's
    pointer-events:none and collapsed to the label's own height, so empty space
    passes clicks/hover through to the video underneath. Once active it grows
@@ -275,6 +301,11 @@
      stacked mobile layout. */
   .dom-label {
     padding-left: 0;
+  }
+
+  /* .dom-hover-zone sits at top:24px here instead of 36px. */
+  .dom-header-bg {
+    height: 60px;
   }
 
   .dom-hover-zone.is-active {

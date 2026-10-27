@@ -2,7 +2,7 @@
 // the exact same spot with the exact same bio/social-nav layout on every
 // page — Home, ProjectDetail, EditionDetail — instead of each page having
 // its own positioning or its own overlay style.
-export default function DomenicaPanel({ active, onEnter, onLeave, onLabelClick }) {
+export default function DomenicaPanel({ active, headerVisible, onEnter, onLeave, onLabelClick }) {
   return (
     <>
       {/* Full-screen blur, independent of the hover-zone's own padded box —
@@ -12,6 +12,9 @@ export default function DomenicaPanel({ active, onEnter, onLeave, onLabelClick }
           fine on top of the dimmed video on Home too). pointer-events:none
           throughout — it's purely visual, dom-hover-zone handles hit-testing. */}
       <div className={`dom-backdrop${active ? ' is-active' : ''}`} />
+      {/* Blurred header strip behind the label once a project/edition page
+          has scrolled — see .dom-header-bg in App.css. */}
+      <div className={`dom-header-bg${headerVisible ? ' is-visible' : ''}`} />
       <div
         className={`dom-hover-zone${active ? ' is-active' : ''}`}
         onMouseEnter={onEnter}

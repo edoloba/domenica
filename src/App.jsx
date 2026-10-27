@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
@@ -23,6 +23,20 @@ export default function App() {
   const unmountTimer = useRef(null)
   const domCloseTimer = useRef(null)
   const DURATION = 300
+  const [scrolled, setScrolled] = useState(false)
+
+  // Drives the blurred header strip behind DOMENICA on project/edition pages.
+  // Re-read on every route change too, since navigating between projects
+  // can land at a different scroll position without a scroll event firing.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 0)
+    const frame = requestAnimationFrame(onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [location.pathname])
 
   const startClose = () => {
     setWorkClosing(true)
@@ -115,6 +129,7 @@ export default function App() {
       <Cursor />
       <DomenicaPanel
         active={homeHovered === 'domenica'}
+        headerVisible={!isHome && scrolled}
         onEnter={handleDomEnter}
         onLeave={handleDomLeave}
         onLabelClick={handleDomClick}

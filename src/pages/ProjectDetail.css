@@ -381,6 +381,12 @@
   .detail-right {
     display: flex;
     align-items: center;
+    /* Overrides the desktop justify-content:center — with the gallery row
+       wider than the container, centering pushes its left half into negative
+       scroll space that can't be reached, cutting off the first images.
+       Horizontal centering of a lone cover comes from the auto margins below
+       instead, which collapse to 0 when the content overflows. */
+    justify-content: flex-start;
     height: 100vh;
     min-height: unset;
     padding: 0;
@@ -388,6 +394,11 @@
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .detail-right > * {
+    margin-left: auto;
+    margin-right: auto;
   }
 
   /* Scroll arrow hint — hidden when edition cover (single media, no scroll) */
@@ -416,13 +427,12 @@
     align-items: stretch;
   }
 
-  /* Fixed (not min-) width — every slide is identically sized regardless of
-     that image's own aspect ratio, so images of the same original size
-     always display the same, instead of each shrink-wrapping to its own
-     content and looking inconsistent next to each other when scrolling. */
+  /* Same height for every image, width follows each image's own aspect
+     ratio. A fixed 80vw slide made wider images (e.g. A4 posters) width-
+     limited and visibly shorter than the tall ones next to them. */
   .gallery-slide {
     height: 100%;
-    width: 80vw;
+    width: auto;
     flex-shrink: 0;
     scroll-snap-align: start;
     padding: 16px;
@@ -432,9 +442,8 @@
   }
 
   .gallery-img-natural {
-    width: 100%;
+    width: auto;
     height: 100%;
-    object-fit: contain;
   }
 
   /* Magazine gallery: horizontal row (same slide structure as default) */
@@ -449,7 +458,7 @@
 
   .gallery-magazine .gallery-slide {
     height: 100%;
-    width: 80vw;
+    width: auto;
     flex-shrink: 0;
     scroll-snap-align: start;
     padding: 16px;
@@ -459,9 +468,10 @@
   }
 
   .gallery-img-magazine {
-    width: 100%;
+    width: auto;
     height: 100%;
-    object-fit: contain;
+    max-width: none;
+    max-height: none;
   }
 
   .gallery-img-cover {
