@@ -1,9 +1,12 @@
 // import { Link } from 'react-router-dom'
 import './Footer.css'
 
-export default function Footer({ onWorkEnter, onWorkLeave, onWorkClick }) {
+export default function Footer({ bgVisible, onWorkEnter, onWorkLeave, onWorkClick }) {
   return (
     <div className="site-footer">
+      {/* Blurred strip behind WORK once a project/edition page has scrolled —
+          see .footer-bg in Footer.css. */}
+      <div className={`footer-bg${bgVisible ? ' is-visible' : ''}`} />
       <div className="footer-left">
         <span
           className="footer-label footer-work"

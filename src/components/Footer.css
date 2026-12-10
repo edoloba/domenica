@@ -27,6 +27,30 @@
   }
 }
 
+/* Footer counterpart of .dom-header-bg (App.css): same look and same trigger,
+   so WORK doesn't sit directly on top of whatever scrolls underneath. Taller
+   than the footer's own box to leave clearance above the label (56px, same
+   clearance used elsewhere). z-index:-1 stays inside .site-footer's stacking
+   context (position:fixed creates one), keeping it behind the label. */
+.footer-bg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  z-index: -1;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.footer-bg.is-visible {
+  opacity: 1;
+}
+
 .footer-left {
   display: flex;
   align-items: center;

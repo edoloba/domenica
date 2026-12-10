@@ -25,7 +25,7 @@ export default function App() {
   const DURATION = 300
   const [scrolled, setScrolled] = useState(false)
 
-  // Drives the blurred header strip behind DOMENICA on project/edition pages.
+  // Drives the blurred strips behind DOMENICA and WORK on project/edition pages.
   // Re-read on every route change too, since navigating between projects
   // can land at a different scroll position without a scroll event firing.
   useEffect(() => {
@@ -158,6 +158,7 @@ export default function App() {
         />
       )}
       <Footer
+        bgVisible={!isHome && scrolled}
         onWorkEnter={handleWorkEnter}
         onWorkLeave={handleWorkLeave}
         onWorkClick={handleWorkClick}

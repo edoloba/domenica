@@ -115,3 +115,17 @@ export const GET_PROJECTS = gql`
     }
   }
 `
+
+// DOMENICA bio — "bio" Textarea field in the same ACF group as the Home media
+// (homeFields, on the "Home" page). Kept in its own query, separate from
+// GET_HOME_MEDIA, so that if the field is missing in WP only the bio falls
+// back to the default text instead of the Home media failing too.
+export const GET_BIO = gql`
+  query GetBio {
+    page(id: "home", idType: URI) {
+      homeFields {
+        bio
+      }
+    }
+  }
+`
