@@ -3,10 +3,7 @@ import { Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
 import EditionDetail from './pages/EditionDetail'
-// Archive disabled until there's content to show — re-enable the import,
-// the route below, and the ARCHIVE link in Footer.jsx once the sister has
-// added media to the Archive page/items.
-// import Archive from './pages/Archive'
+import Archive from './pages/Archive'
 import Footer from './components/Footer'
 import WorkOverlay from './components/WorkOverlay'
 import DomenicaPanel from './components/DomenicaPanel'
@@ -147,7 +144,7 @@ export default function App() {
         />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
         <Route path="/editions/:slug" element={<EditionDetail />} />
-        {/* <Route path="/archive" element={<Archive />} /> */}
+        <Route path="/archive" element={<Archive />} />
       </Routes>
       {workOpen && (
         <WorkOverlay
