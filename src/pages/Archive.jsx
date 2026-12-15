@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import { useQuery } from "@apollo/client";
 import { GET_ARCHIVE_ITEMS, GET_ARCHIVE_PAGE, GET_ARCHIVE_PAGE_MEDIA } from "../graphql/queries";
 import "./Archive.css";
@@ -266,8 +265,6 @@ export default function Archive() {
 
   return (
     <div className="archive-page" ref={pageRef}>
-      <Link to="/" className="archive-nav-label">DOMENICA</Link>
-
       {items.length > 0 ? (
         <canvas ref={canvasRef} className="archive-canvas" />
       ) : (

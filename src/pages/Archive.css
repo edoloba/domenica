@@ -6,24 +6,6 @@
   overflow: hidden;
 }
 
-.archive-nav-label {
-  position: fixed;
-  top: 36px;
-  left: 40px;
-  z-index: 10;
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #000;
-  text-decoration: none;
-}
-
-.archive-nav-label:hover {
-  opacity: 0.5;
-}
-
 .archive-canvas {
   display: block;
   width: 100%;
@@ -49,11 +31,4 @@
   text-transform: uppercase;
   color: #000;
   opacity: 0.4;
-}
-
-@media (max-width: 480px) {
-  .archive-nav-label {
-    top: 20px;
-    left: 20px;
-  }
 }

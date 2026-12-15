@@ -13,6 +13,7 @@ export default function App() {
   const location = useLocation()
   const navigate = useNavigate()
   const isHome = location.pathname === '/'
+  const isArchive = location.pathname === '/archive'
   const [workOpen, setWorkOpen] = useState(false)
   const [workClosing, setWorkClosing] = useState(false)
   const [homeHovered, setHomeHovered] = useState(null) // 'domenica' | 'work' | null — shared with Home's own video-dimming
@@ -127,6 +128,7 @@ export default function App() {
       <DomenicaPanel
         active={homeHovered === 'domenica'}
         headerVisible={!isHome && scrolled}
+        flush={isArchive}
         onEnter={handleDomEnter}
         onLeave={handleDomLeave}
         onLabelClick={handleDomClick}

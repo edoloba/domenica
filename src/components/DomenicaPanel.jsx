@@ -12,7 +12,7 @@ I view visual practice as a hybrid space where culture, typography, and experime
 // the exact same spot with the exact same bio/social-nav layout on every
 // page — Home, ProjectDetail, EditionDetail — instead of each page having
 // its own positioning or its own overlay style.
-export default function DomenicaPanel({ active, headerVisible, onEnter, onLeave, onLabelClick }) {
+export default function DomenicaPanel({ active, headerVisible, flush, onEnter, onLeave, onLabelClick }) {
   // Bio is editable from WordPress (Home page → homeFields → "bio" textarea).
   // Paragraphs are separated by a blank line in the textarea. Falls back to
   // the default text while loading or if the field is empty/missing.
@@ -37,7 +37,7 @@ export default function DomenicaPanel({ active, headerVisible, onEnter, onLeave,
           has scrolled — see .dom-header-bg in App.css. */}
       <div className={`dom-header-bg${headerVisible ? ' is-visible' : ''}`} />
       <div
-        className={`dom-hover-zone${active ? ' is-active' : ''}`}
+        className={`dom-hover-zone${active ? ' is-active' : ''}${flush ? ' is-flush' : ''}`}
         onMouseEnter={onEnter}
         onMouseLeave={onLeave}
       >

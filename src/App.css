@@ -277,6 +277,12 @@
   padding-left: 18.044vw;
 }
 
+/* Archive has no video to line up with, so the label sits flush at the
+   zone's left edge (40px), same as the bio text below it. */
+.dom-hover-zone.is-flush .dom-label {
+  padding-left: 0;
+}
+
 
 /* ── Mobile ────────────────────────────────────────────────────────────────── */
 
