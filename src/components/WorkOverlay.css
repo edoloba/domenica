@@ -35,7 +35,13 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #000;
-  max-height: calc(100vh - 90px); /* clears the fixed footer, scrolls internally if taller */
+  /* Ends where Home's list does (.page's 15px bottom padding + .main-area's
+     56px footer clearance) so it never runs into WORK/ARCHIVE. Margin, not
+     padding: the gap must not be part of the list's hit-box, or it would sit
+     over WORK and swallow its hover. Scrolls internally if taller. */
+  margin-bottom: 71px;
+  max-height: calc(100vh - 71px);
+  max-height: calc(100dvh - 71px);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
